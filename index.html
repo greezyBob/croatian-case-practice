@@ -149,24 +149,7 @@
       </p>
 
       <div class="controls">
-        <div>
-          <label for="caseSelect">Choose a case</label>
-          <select id="caseSelect">
-            <option value="all">All Cases</option>
-            <option value="Nominative">Nominative</option>
-            <option value="Genitive">Genitive</option>
-            <option value="Dative">Dative</option>
-            <option value="Accusative">Accusative</option>
-            <option value="Vocative">Vocative</option>
-            <option value="Locative">Locative</option>
-            <option value="Instrumental">Instrumental</option>
-          </select>
-        </div>
-
-        <div>
-          <label>&nbsp;</label>
-          <button onclick="newQuestion()">New Question</button>
-        </div>
+        <button onclick="newQuestion()">New Question</button>
       </div>
 
       <div class="card">
@@ -279,8 +262,6 @@
           answer: 'em',
           hint: 'Instrumental masculine nouns can take -em.',
         },
-
-        // Additional questions
         {
           case: 'Accusative',
           sentence: 'Kupujem kruh__ .',
@@ -386,6 +367,231 @@
           answer: 'i',
           hint: 'Some feminine nouns ending in a consonant use -i in instrumental.',
         },
+
+        {
+          case: 'Nominative',
+          sentence: '___ je lijepa.',
+          base: 'Marija',
+          answer: 'Marija',
+          hint: 'Nominative is used for the subject — names often stay unchanged.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Nema vremen__ .',
+          base: 'vrijeme',
+          answer: 'a',
+          hint: 'Neuter nouns like vrijeme often take -a in genitive singular.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Dolazim iz Zagreb__ .',
+          base: 'Zagreb',
+          answer: 'a',
+          hint: 'Masculine place names often take -a in genitive (iz + genitive).',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Kupujem kavu bez šećer__ .',
+          base: 'šećer',
+          answer: 'a',
+          hint: 'Masculine nouns ending in a consonant often take -a in genitive.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Priča o ljubav__ .',
+          base: 'ljubav',
+          answer: 'i',
+          hint: 'Feminine nouns ending in a consonant often take -i in genitive.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Hvala susjed__ .',
+          base: 'susjed',
+          answer: 'u',
+          hint: 'Masculine nouns commonly take -u in dative singular.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Pišem pismo sestri, ali i brat__ .',
+          base: 'brat',
+          answer: 'u',
+          hint: 'Masculine nouns ending in a consonant often take -u in dative.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Dajem cvijet sest__ .',
+          base: 'sestra',
+          answer: 'ri',
+          hint: 'Feminine nouns ending in -a often change to -i in dative (sestra → sestri).',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Jedem jabuk__ .',
+          base: 'jabuka',
+          answer: 'u',
+          hint: 'Feminine nouns ending in -a usually take -u in accusative.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Gledam film__ večeras.',
+          base: 'film',
+          answer: '',
+          hint: 'Inanimate masculine nouns often stay unchanged in accusative.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Poznajem doktor__ .',
+          base: 'doktor',
+          answer: 'a',
+          hint: 'Animate masculine nouns (people) often take -a in accusative.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Volim mor__ .',
+          base: 'more',
+          answer: 'e',
+          hint: 'Neuter nouns like more stay the same in accusative as in the dictionary form.',
+        },
+        {
+          case: 'Vocative',
+          sentence: 'Hej, Ivan__!',
+          base: 'Ivan',
+          answer: 'e',
+          hint: 'Masculine names ending in -an often take -e in vocative (Ivan → Ivane).',
+        },
+        {
+          case: 'Vocative',
+          sentence: 'Marij__ , gdje si?',
+          base: 'Marija',
+          answer: 'o',
+          hint: 'Feminine names ending in -a often take -o in vocative (Marija → Marijo).',
+        },
+        {
+          case: 'Vocative',
+          sentence: 'Brat__ , pomoći ćeš mi?',
+          base: 'brat',
+          answer: 'e',
+          hint: 'Many masculine nouns take -e in vocative (brat → brate).',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Razmišljam o posl__ .',
+          base: 'posao',
+          answer: 'u',
+          hint: 'Masculine nouns like posao often take -u in locative (posao → poslu).',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Živim u Zagreb__ .',
+          base: 'Zagreb',
+          answer: 'u',
+          hint: 'Locative after “u” for places often ends in -u.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Pričamo o film__ .',
+          base: 'film',
+          answer: 'u',
+          hint: 'Locative after “o” commonly adds -u to masculine nouns.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Govorimo o vremen__ .',
+          base: 'vrijeme',
+          answer: 'enu',
+          hint: 'Neuter nouns like vrijeme often become vremenu in locative.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Sjedimo u park__ .',
+          base: 'park',
+          answer: 'u',
+          hint: 'Locative after “u” for location typically ends in -u.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Idem put__ .',
+          base: 'put',
+          answer: 'em',
+          hint: 'Some masculine nouns use -em in instrumental (put → putem).',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Razgovaram s doktor__ .',
+          base: 'doktor',
+          answer: 'om',
+          hint: 'Masculine nouns commonly take -om in instrumental.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Pišem per__ .',
+          base: 'pero',
+          answer: 'om',
+          hint: 'Masculine nouns ending in -o often take -om in instrumental.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Putujem autobus__ .',
+          base: 'autobus',
+          answer: 'om',
+          hint: 'Masculine nouns ending in a consonant often take -om in instrumental.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Razgovaram s majk__ .',
+          base: 'majka',
+          answer: 'om',
+          hint: 'Feminine nouns ending in -a often take -om in instrumental (majka → majkom).',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Bojim se mrak__ .',
+          base: 'mrak',
+          answer: 'om',
+          hint: 'Masculine nouns commonly take -om in instrumental.',
+        },
+        {
+          case: 'Nominative',
+          sentence: '___ su moji roditelji.',
+          base: 'Oni',
+          answer: 'Oni',
+          hint: 'Nominative pronouns are used as the subject of the sentence.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Čaša čaj__ je vruća.',
+          base: 'čaj',
+          answer: 'a',
+          hint: 'Masculine nouns often take -a in genitive singular.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Slušam glazb__ .',
+          base: 'glazba',
+          answer: 'u',
+          hint: 'Feminine nouns ending in -a usually become -u in accusative.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Kupujem poklon ocu, a ne majc__ .',
+          base: 'majka',
+          answer: 'i',
+          hint: 'Feminine nouns ending in -a often take -i in dative (majka → majci).',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Plivam u mor__ .',
+          base: 'more',
+          answer: 'u',
+          hint: 'Neuter nouns like more often take -u in locative (more → moru).',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Igram se sunč__ .',
+          base: 'sunce',
+          answer: 'em',
+          hint: 'Neuter nouns often take -em in instrumental (sunce → suncem).',
+        },
       ]
 
       let currentQuestion = null
@@ -398,26 +604,15 @@
       const hintEl = document.getElementById('hint')
       const answerInput = document.getElementById('answerInput')
 
-      function getFilteredQuestions() {
-        const selectedCase = document.getElementById('caseSelect').value
-
-        if (selectedCase === 'all') {
-          return questions
-        }
-
-        return questions.filter((q) => q.case === selectedCase)
-      }
-
       function newQuestion() {
-        const filtered = getFilteredQuestions()
-
-        currentQuestion = filtered[Math.floor(Math.random() * filtered.length)]
+        currentQuestion =
+          questions[Math.floor(Math.random() * questions.length)]
 
         sentenceEl.innerHTML = `${currentQuestion.sentence}<br><br><small><strong>Base noun:</strong> ${currentQuestion.base}</small>`
         caseLabelEl.textContent = currentQuestion.case
         feedbackEl.textContent = ''
         feedbackEl.className = 'feedback'
-        hintEl.textContent = currentQuestion.hint
+        hintEl.textContent = ''
         answerInput.value = ''
         answerInput.focus()
       }
@@ -432,10 +627,12 @@
           correct++
           feedbackEl.textContent = 'Correct! ✔'
           feedbackEl.classList.add('correct')
+          hintEl.textContent = ''
         } else {
           wrong++
           feedbackEl.textContent = `Wrong. Correct ending: ${currentQuestion.answer}`
           feedbackEl.classList.add('wrong')
+          hintEl.textContent = currentQuestion.hint
         }
 
         updateStats()
