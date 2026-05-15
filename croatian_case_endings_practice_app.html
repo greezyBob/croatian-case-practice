@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Croatian Case Endings Practice</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f4f7fb;
+        color: #1f2937;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 24px;
+      }
+
+      .app {
+        width: 100%;
+        max-width: 800px;
+        background: white;
+        border-radius: 20px;
+        padding: 32px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      h1 {
+        margin-top: 0;
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        color: #6b7280;
+        margin-bottom: 24px;
+      }
+
+      .controls {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+      }
+
+      select,
+      button,
+      input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+        font-size: 1rem;
+      }
+
+      button {
+        background: #2563eb;
+        color: white;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      .card {
+        background: #f9fafb;
+        border-radius: 16px;
+        padding: 24px;
+        margin-top: 16px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .case-label {
+        display: inline-block;
+        background: #dbeafe;
+        color: #1d4ed8;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
+        font-weight: bold;
+      }
+
+      .sentence {
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+        line-height: 1.6;
+      }
+
+      .feedback {
+        margin-top: 16px;
+        font-weight: bold;
+        min-height: 24px;
+      }
+
+      .correct {
+        color: #15803d;
+      }
+
+      .wrong {
+        color: #b91c1c;
+      }
+
+      .stats {
+        display: flex;
+        gap: 16px;
+        margin-top: 20px;
+        flex-wrap: wrap;
+      }
+
+      .stat-box {
+        background: #eff6ff;
+        padding: 12px 16px;
+        border-radius: 12px;
+        flex: 1;
+        min-width: 120px;
+      }
+
+      .hint {
+        margin-top: 14px;
+        color: #6b7280;
+        font-size: 0.95rem;
+      }
+
+      .answer-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .answer-row input {
+        flex: 1;
+        min-width: 200px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <h1>Croatian Case Endings Practice</h1>
+      <p class="subtitle">
+        Practice Croatian noun cases with fill-in-the-blank exercises.
+      </p>
+
+      <div class="controls">
+        <div>
+          <label for="caseSelect">Choose a case</label>
+          <select id="caseSelect">
+            <option value="all">All Cases</option>
+            <option value="Nominative">Nominative</option>
+            <option value="Genitive">Genitive</option>
+            <option value="Dative">Dative</option>
+            <option value="Accusative">Accusative</option>
+            <option value="Vocative">Vocative</option>
+            <option value="Locative">Locative</option>
+            <option value="Instrumental">Instrumental</option>
+          </select>
+        </div>
+
+        <div>
+          <label>&nbsp;</label>
+          <button onclick="newQuestion()">New Question</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="case-label" id="caseLabel">Case</div>
+
+        <div class="sentence" id="sentence"></div>
+
+        <div class="answer-row">
+          <input
+            type="text"
+            id="answerInput"
+            placeholder="Type the correct form"
+            autocomplete="off"
+          />
+
+          <button onclick="checkAnswer()">Check</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+        <div class="hint" id="hint"></div>
+
+        <div class="stats">
+          <div class="stat-box">
+            <strong>Correct</strong>
+            <div id="correctCount">0</div>
+          </div>
+
+          <div class="stat-box">
+            <strong>Wrong</strong>
+            <div id="wrongCount">0</div>
+          </div>
+
+          <div class="stat-box">
+            <strong>Accuracy</strong>
+            <div id="accuracy">0%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const questions = [
+        {
+          case: 'Nominative',
+          sentence: '___ je student.',
+          base: 'Marko',
+          answer: 'Marko',
+          hint: 'Used for the subject of the sentence.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Nemam nov__ .',
+          base: 'novac',
+          answer: 'ca',
+          hint: 'Genitive often changes masculine nouns ending in -ac.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Dajem knjigu prijatelj__ .',
+          base: 'prijatelj',
+          answer: 'u',
+          hint: 'Dative singular masculine nouns often end in -u.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Vidim ps__ .',
+          base: 'pas',
+          answer: 'a',
+          hint: 'Animate masculine nouns often take -a in accusative.',
+        },
+        {
+          case: 'Vocative',
+          sentence: 'Hej, Mark__!',
+          base: 'Marko',
+          answer: 'o',
+          hint: 'Vocative is used when addressing someone directly.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Razgovaramo o škol__ .',
+          base: 'škola',
+          answer: 'i',
+          hint: 'Locative singular feminine nouns often end in -i.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Pišem olovk__ .',
+          base: 'olovka',
+          answer: 'om',
+          hint: 'Instrumental singular feminine nouns often use -om.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Čaša vod__ je na stolu.',
+          base: 'voda',
+          answer: 'e',
+          hint: 'Genitive feminine nouns often end in -e.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Živim u London__ .',
+          base: 'London',
+          answer: 'u',
+          hint: 'Locative is commonly used after “u” for location.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Idem s prijatelj__ .',
+          base: 'prijatelj',
+          answer: 'em',
+          hint: 'Instrumental masculine nouns can take -em.',
+        },
+
+        // Additional questions
+        {
+          case: 'Accusative',
+          sentence: 'Kupujem kruh__ .',
+          base: 'kruh',
+          answer: '',
+          hint: 'Inanimate masculine nouns often stay unchanged in accusative.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Pišem majc__ pismo.',
+          base: 'majka',
+          answer: 'i',
+          hint: 'Feminine nouns ending in -a often change to -i in dative.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Putujem vlak__ .',
+          base: 'vlak',
+          answer: 'om',
+          hint: 'Instrumental singular masculine nouns often end in -om.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Učim u knjižnic__ .',
+          base: 'knjižnica',
+          answer: 'i',
+          hint: 'Locative feminine nouns commonly end in -i.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Nema mlijek__ .',
+          base: 'mlijeko',
+          answer: 'a',
+          hint: 'Neuter nouns often take -a in genitive singular.',
+        },
+        {
+          case: 'Vocative',
+          sentence: 'An__ , dođi ovamo!',
+          base: 'Ana',
+          answer: 'a',
+          hint: 'Many feminine names remain unchanged in vocative.',
+        },
+        {
+          case: 'Nominative',
+          sentence: '___ voli nogomet.',
+          base: 'Ivan',
+          answer: 'Ivan',
+          hint: 'Nominative is the dictionary form of the noun.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Čitam knjig__ .',
+          base: 'knjiga',
+          answer: 'u',
+          hint: 'Feminine nouns ending in -a usually become -u in accusative.',
+        },
+        {
+          case: 'Dative',
+          sentence: 'Dajemo učitelj__ poklon.',
+          base: 'učitelj',
+          answer: 'u',
+          hint: 'Masculine nouns commonly end in -u in dative singular.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Režem kruh nož__ .',
+          base: 'nož',
+          answer: 'em',
+          hint: 'Some masculine nouns use -em in instrumental singular.',
+        },
+        {
+          case: 'Locative',
+          sentence: 'Pričamo o Hrvatsk__ .',
+          base: 'Hrvatska',
+          answer: 'oj',
+          hint: 'Adjectival feminine nouns use -oj in locative.',
+        },
+        {
+          case: 'Genitive',
+          sentence: 'Boja aut__ je crvena.',
+          base: 'auto',
+          answer: 'a',
+          hint: 'Neuter nouns often form genitive with -a.',
+        },
+        {
+          case: 'Vocative',
+          sentence: 'Profesore__ , imam pitanje!',
+          base: 'profesor',
+          answer: '',
+          hint: 'Some masculine nouns remain unchanged in vocative.',
+        },
+        {
+          case: 'Accusative',
+          sentence: 'Vidimo prijatelj__ svaki dan.',
+          base: 'prijatelj',
+          answer: 'a',
+          hint: 'Animate masculine nouns take -a in accusative.',
+        },
+        {
+          case: 'Instrumental',
+          sentence: 'Ponosim se svojom obitelj__ .',
+          base: 'obitelj',
+          answer: 'i',
+          hint: 'Some feminine nouns ending in a consonant use -i in instrumental.',
+        },
+      ]
+
+      let currentQuestion = null
+      let correct = 0
+      let wrong = 0
+
+      const sentenceEl = document.getElementById('sentence')
+      const caseLabelEl = document.getElementById('caseLabel')
+      const feedbackEl = document.getElementById('feedback')
+      const hintEl = document.getElementById('hint')
+      const answerInput = document.getElementById('answerInput')
+
+      function getFilteredQuestions() {
+        const selectedCase = document.getElementById('caseSelect').value
+
+        if (selectedCase === 'all') {
+          return questions
+        }
+
+        return questions.filter((q) => q.case === selectedCase)
+      }
+
+      function newQuestion() {
+        const filtered = getFilteredQuestions()
+
+        currentQuestion = filtered[Math.floor(Math.random() * filtered.length)]
+
+        sentenceEl.innerHTML = `${currentQuestion.sentence}<br><br><small><strong>Base noun:</strong> ${currentQuestion.base}</small>`
+        caseLabelEl.textContent = currentQuestion.case
+        feedbackEl.textContent = ''
+        feedbackEl.className = 'feedback'
+        hintEl.textContent = currentQuestion.hint
+        answerInput.value = ''
+        answerInput.focus()
+      }
+
+      function checkAnswer() {
+        if (!currentQuestion) return
+
+        const userAnswer = answerInput.value.trim().toLowerCase()
+        const correctAnswer = currentQuestion.answer.toLowerCase()
+
+        if (userAnswer === correctAnswer) {
+          correct++
+          feedbackEl.textContent = 'Correct! ✔'
+          feedbackEl.classList.add('correct')
+        } else {
+          wrong++
+          feedbackEl.textContent = `Wrong. Correct ending: ${currentQuestion.answer}`
+          feedbackEl.classList.add('wrong')
+        }
+
+        updateStats()
+      }
+
+      function updateStats() {
+        document.getElementById('correctCount').textContent = correct
+        document.getElementById('wrongCount').textContent = wrong
+
+        const total = correct + wrong
+        const accuracy = total === 0 ? 0 : Math.round((correct / total) * 100)
+
+        document.getElementById('accuracy').textContent = accuracy + '%'
+      }
+
+      answerInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          checkAnswer()
+        }
+      })
+
+      newQuestion()
+    </script>
+  </body>
+</html>
