@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Croatian Case Endings Practice</title>
+    <title>Language Flashcards</title>
     <style>
       * {
         box-sizing: border-box;
@@ -11,9 +11,17 @@
 
       body {
         margin: 0;
-        font-family: Arial, sans-serif;
-        background: #f4f7fb;
-        color: #1f2937;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: linear-gradient(
+          145deg,
+          #0f172a 0%,
+          #1e293b 50%,
+          #334155 100%
+        );
+        color: #f8fafc;
         min-height: 100vh;
         display: flex;
         justify-content: center;
@@ -23,640 +31,616 @@
 
       .app {
         width: 100%;
-        max-width: 800px;
-        background: white;
-        border-radius: 20px;
-        padding: 32px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        max-width: 520px;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 28px;
       }
 
       h1 {
-        margin-top: 0;
-        font-size: 2rem;
+        margin: 0 0 8px;
+        font-size: 1.75rem;
+        font-weight: 700;
       }
 
       .subtitle {
-        color: #6b7280;
-        margin-bottom: 24px;
-      }
-
-      .controls {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-        gap: 16px;
-        margin-bottom: 24px;
-      }
-
-      select,
-      button,
-      input {
-        width: 100%;
-        padding: 12px;
-        border-radius: 10px;
-        border: 1px solid #d1d5db;
-        font-size: 1rem;
-      }
-
-      button {
-        background: #2563eb;
-        color: white;
-        border: none;
-        cursor: pointer;
-        transition: background 0.2s ease;
-      }
-
-      button:hover {
-        background: #1d4ed8;
-      }
-
-      .card {
-        background: #f9fafb;
-        border-radius: 16px;
-        padding: 24px;
-        margin-top: 16px;
-        border: 1px solid #e5e7eb;
-      }
-
-      .case-label {
-        display: inline-block;
-        background: #dbeafe;
-        color: #1d4ed8;
-        padding: 6px 12px;
-        border-radius: 999px;
-        font-size: 0.9rem;
-        margin-bottom: 16px;
-        font-weight: bold;
-      }
-
-      .sentence {
-        font-size: 1.4rem;
-        margin-bottom: 20px;
-        line-height: 1.6;
-      }
-
-      .feedback {
-        margin-top: 16px;
-        font-weight: bold;
-        min-height: 24px;
-      }
-
-      .correct {
-        color: #15803d;
-      }
-
-      .wrong {
-        color: #b91c1c;
-      }
-
-      .stats {
-        display: flex;
-        gap: 16px;
-        margin-top: 20px;
-        flex-wrap: wrap;
-      }
-
-      .stat-box {
-        background: #eff6ff;
-        padding: 12px 16px;
-        border-radius: 12px;
-        flex: 1;
-        min-width: 120px;
-      }
-
-      .hint {
-        margin-top: 14px;
-        margin-bottom: 8px;
-        color: #6b7280;
+        margin: 0;
+        color: #94a3b8;
         font-size: 0.95rem;
       }
 
-      .answer-row {
-        display: flex;
-        gap: 12px;
-        flex-wrap: wrap;
+      .progress {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 0.9rem;
+        margin-bottom: 16px;
       }
 
-      .answer-row input {
+      .card-scene {
+        perspective: 1200px;
+        margin-bottom: 24px;
+      }
+
+      .card {
+        position: relative;
+        width: 100%;
+        height: 280px;
+        cursor: pointer;
+        transform-style: preserve-3d;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .card.flipped {
+        transform: rotateY(180deg);
+      }
+
+      .card-face {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 32px;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      }
+
+      .card-front {
+        background: linear-gradient(160deg, #3b82f6, #2563eb);
+      }
+
+      .card-back {
+        background: linear-gradient(160deg, #10b981, #059669);
+        transform: rotateY(180deg);
+      }
+
+      .card-label {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        opacity: 0.85;
+        margin-bottom: 12px;
+      }
+
+      .card-text {
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+
+      .card-note {
+        margin-top: 16px;
+        font-size: 0.9rem;
+        opacity: 0.8;
+      }
+
+      .flip-hint {
+        text-align: center;
+        color: #64748b;
+        font-size: 0.85rem;
+        margin-bottom: 20px;
+      }
+
+      .controls {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+
+      button {
+        padding: 12px 20px;
+        border-radius: 12px;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          background 0.15s ease;
+      }
+
+      button:active {
+        transform: scale(0.97);
+      }
+
+      .btn-nav {
+        background: #334155;
+        color: #f8fafc;
         flex: 1;
-        min-width: 200px;
+        max-width: 140px;
+      }
+
+      .btn-nav:hover:not(:disabled) {
+        background: #475569;
+      }
+
+      .btn-nav:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .btn-shuffle {
+        background: #6366f1;
+        color: white;
+      }
+
+      .btn-shuffle:hover {
+        background: #4f46e5;
+      }
+
+      .secondary-controls {
+        display: flex;
+        justify-content: center;
+        margin-top: 16px;
       }
     </style>
   </head>
   <body>
     <div class="app">
-      <h1>Croatian Case Endings Practice</h1>
-      <p class="subtitle">
-        Practice Croatian noun cases with fill-in-the-blank exercises.
-      </p>
+      <header>
+        <h1>Language Flashcards</h1>
+        <p class="subtitle">Click the card or press Space to flip</p>
+      </header>
 
-      <div class="card">
-        <div class="case-label" id="caseLabel">Case</div>
+      <p class="progress" id="progress">1 / 5</p>
 
-        <div class="sentence" id="sentence"></div>
-
-        <div class="answer-row">
-          <input
-            type="text"
-            id="answerInput"
-            placeholder="Type the correct form"
-            autocomplete="off"
-            autocapitalize="off"
-          />
-
-          <button onclick="checkAnswer()">Check</button>
-        </div>
-
-        <div class="feedback" id="feedback"></div>
-        <div class="hint" id="hint"></div>
-
-        <div class="controls">
-          <button onclick="newQuestion()">New Question</button>
-        </div>
-
-        <div class="stats">
-          <div class="stat-box">
-            <strong>Correct</strong>
-            <div id="correctCount">0</div>
+      <div class="card-scene">
+        <div
+          class="card"
+          id="card"
+          role="button"
+          tabindex="0"
+          aria-label="Flashcard — click to flip"
+        >
+          <div class="card-face card-front">
+            <span class="card-label" id="frontLabel">English</span>
+            <p class="card-text" id="frontText"></p>
+            <p class="card-note" id="frontNote"></p>
           </div>
-
-          <div class="stat-box">
-            <strong>Wrong</strong>
-            <div id="wrongCount">0</div>
-          </div>
-
-          <div class="stat-box">
-            <strong>Accuracy</strong>
-            <div id="accuracy">0%</div>
+          <div class="card-face card-back">
+            <span class="card-label" id="backLabel">Translation</span>
+            <p class="card-text" id="backText"></p>
+            <p class="card-note" id="backNote"></p>
           </div>
         </div>
+      </div>
+
+      <p class="flip-hint">Tap card to reveal answer</p>
+
+      <div class="controls">
+        <button class="btn-nav" id="prevBtn" type="button">← Previous</button>
+        <button class="btn-nav" id="nextBtn" type="button">Next →</button>
+      </div>
+
+      <div class="secondary-controls">
+        <button class="btn-shuffle" id="shuffleBtn" type="button">
+          Shuffle deck
+        </button>
       </div>
     </div>
 
     <script>
-      const questions = [
+      const flashcards = [
+        // Common Croatian nouns
         {
-          case: 'Nominative',
-          sentence: '___ je student.',
-          base: 'Marko',
-          answer: 'Marko',
-          hint: 'Used for the subject of the sentence.',
+          front: 'Water',
+          back: 'Voda',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Nemamo nov__ .',
-          base: 'novci',
-          answer: 'aca',
-          hint: 'Genitive plural nouns like novci often end in -aca (novci → novaca).',
+          front: 'House',
+          back: 'Kuća',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Dajem knjige prijatelj__ .',
-          base: 'prijatelji',
-          answer: 'ima',
-          hint: 'Dative plural masculine nouns often end in -ima.',
+          front: 'Car',
+          back: 'Auto',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Vidim ps__ .',
-          base: 'psi',
-          answer: 'e',
-          hint: 'Accusative plural animate masculine nouns often end in -e (psi → pse).',
+          front: 'Food',
+          back: 'Hrana',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Vocative',
-          sentence: 'Hej, Mark__!',
-          base: 'Marko',
-          answer: 'o',
-          hint: 'Vocative is used when addressing someone directly.',
+          front: 'Friend',
+          back: 'Prijatelj',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Razgovaramo o škol__ .',
-          base: 'škole',
-          answer: 'ama',
-          hint: 'Locative plural feminine nouns in -a often end in -ama.',
+          front: 'Family',
+          back: 'Obitelj',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Pišem olovk__ .',
-          base: 'olovke',
-          answer: 'ama',
-          hint: 'Instrumental plural feminine nouns in -a often end in -ama.',
+          front: 'School',
+          back: 'Škola',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Puno čaša vod__ stoji na stolu.',
-          base: 'vode',
-          answer: 'a',
-          hint: 'Genitive plural feminine nouns in -a often end in -a (vode → voda).',
+          front: 'Work',
+          back: 'Posao',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Živim u London__ .',
-          base: 'London',
-          answer: 'u',
-          hint: 'Locative is commonly used after “u” for location.',
+          front: 'Time',
+          back: 'Vrijeme',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Idem s prijatelj__ .',
-          base: 'prijatelji',
-          answer: 'ima',
-          hint: 'Instrumental plural masculine nouns often end in -ima.',
+          front: 'Day',
+          back: 'Dan',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Kupujem kruh__ .',
-          base: 'kruh',
-          answer: '',
-          hint: 'Inanimate masculine nouns often stay unchanged in accusative.',
+          front: 'Night',
+          back: 'Noć',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Pišem majc__ pismo.',
-          base: 'majka',
-          answer: 'i',
-          hint: 'Feminine nouns ending in -a often change to -i in dative.',
+          front: 'Sun',
+          back: 'Sunce',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Putujem vlak__ .',
-          base: 'vlak',
-          answer: 'om',
-          hint: 'Instrumental singular masculine nouns often end in -om.',
+          front: 'City',
+          back: 'Grad',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Učimo u knjižnic__ .',
-          base: 'knjižnice',
-          answer: 'ama',
-          hint: 'Locative plural feminine nouns in -a often end in -ama.',
+          front: 'Road',
+          back: 'Cesta',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Nema dovoljno mlijek__ .',
-          base: 'mlijeko',
-          answer: 'a',
-          hint: 'Genitive plural neuter nouns often end in -a (mlijeko → mlijeka).',
+          front: 'Money',
+          back: 'Novac',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Vocative',
-          sentence: 'An__ , dođi ovamo!',
-          base: 'Ana',
-          answer: 'a',
-          hint: 'Many feminine names remain unchanged in vocative.',
+          front: 'Book',
+          back: 'Knjiga',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Nominative',
-          sentence: 'U učionici su učenik__ .',
-          base: 'učenik',
-          answer: 'i',
-          hint: 'Nominative plural masculine nouns often add -i (učenik → učenici).',
+          front: 'Child',
+          back: 'Dijete',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Čitam knjig__ .',
-          base: 'knjige',
-          answer: 'e',
-          hint: 'Accusative plural feminine nouns in -a often match nominative plural (-e).',
+          front: 'Man',
+          back: 'Muškarac',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Dajemo učitelj__ poklone.',
-          base: 'učitelji',
-          answer: 'ima',
-          hint: 'Dative plural masculine nouns often end in -ima.',
+          front: 'Woman',
+          back: 'Žena',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Režem kruh nož__ .',
-          base: 'nož',
-          answer: 'em',
-          hint: 'Some masculine nouns use -em in instrumental singular.',
-        },
-        {
-          case: 'Locative',
-          sentence: 'Pričamo o Hrvatsk__ .',
-          base: 'Hrvatska',
-          answer: 'oj',
-          hint: 'Adjectival feminine nouns use -oj in locative.',
-        },
-        {
-          case: 'Genitive',
-          sentence: 'Boje aut__ su različite.',
-          base: 'auti',
-          answer: 'a',
-          hint: 'Genitive plural masculine nouns often end in -a (auti → auta).',
-        },
-        {
-          case: 'Vocative',
-          sentence: 'Profesore__ , imam pitanje!',
-          base: 'profesor',
-          answer: '',
-          hint: 'Some masculine nouns remain unchanged in vocative.',
-        },
-        {
-          case: 'Accusative',
-          sentence: 'Vidimo prijatelj__ svaki dan.',
-          base: 'prijatelji',
-          answer: 'e',
-          hint: 'Accusative plural masculine nouns often end in -e.',
-        },
-        {
-          case: 'Instrumental',
-          sentence: 'Ponosim se svojom obitelj__ .',
-          base: 'obitelj',
-          answer: 'i',
-          hint: 'Some feminine nouns ending in a consonant use -i in instrumental.',
+          front: 'Dog',
+          back: 'Pas',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
 
+        // Common Croatian adjectives
         {
-          case: 'Nominative',
-          sentence: '___ je lijepa.',
-          base: 'Marija',
-          answer: 'Marija',
-          hint: 'Nominative is used for the subject — names often stay unchanged.',
+          front: 'Good',
+          back: 'Dobar',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Nema vremen__ .',
-          base: 'vrijeme',
-          answer: 'a',
-          hint: 'Neuter nouns like vrijeme often take -a in genitive singular.',
+          front: 'Bad',
+          back: 'Loš',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Dolazim iz Zagreb__ .',
-          base: 'Zagreb',
-          answer: 'a',
-          hint: 'Masculine place names often take -a in genitive (iz + genitive).',
+          front: 'Big',
+          back: 'Velik',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Kupujem kavu bez šećer__ .',
-          base: 'šećer',
-          answer: 'a',
-          hint: 'Masculine nouns ending in a consonant often take -a in genitive.',
+          front: 'Small',
+          back: 'Malen',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Priča o ljubav__ .',
-          base: 'ljubav',
-          answer: 'i',
-          hint: 'Feminine nouns ending in a consonant often take -i in genitive.',
+          front: 'New',
+          back: 'Nov',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Hvala susjed__ .',
-          base: 'susjed',
-          answer: 'u',
-          hint: 'Masculine nouns commonly take -u in dative singular.',
+          front: 'Old',
+          back: 'Star',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Pišem pismo sestri, ali i brat__ .',
-          base: 'brat',
-          answer: 'u',
-          hint: 'Masculine nouns ending in a consonant often take -u in dative.',
+          front: 'Beautiful',
+          back: 'Lijep',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Dajem cvijet sest__ .',
-          base: 'sestra',
-          answer: 'ri',
-          hint: 'Feminine nouns ending in -a often change to -i in dative (sestra → sestri).',
+          front: 'Fast',
+          back: 'Brz',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Jedem jabuk__ .',
-          base: 'jabuke',
-          answer: 'e',
-          hint: 'Accusative plural feminine nouns in -a often match nominative plural (-e).',
+          front: 'Slow',
+          back: 'Spor',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Gledam film__ večeras.',
-          base: 'film',
-          answer: '',
-          hint: 'Inanimate masculine nouns often stay unchanged in accusative.',
+          front: 'Happy',
+          back: 'Sretan',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Poznajem doktor__ .',
-          base: 'doktor',
-          answer: 'a',
-          hint: 'Animate masculine nouns (people) often take -a in accusative.',
+          front: 'Sad',
+          back: 'Tužan',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Volim mor__ .',
-          base: 'more',
-          answer: 'e',
-          hint: 'Neuter nouns like more stay the same in accusative as in the dictionary form.',
+          front: 'Easy',
+          back: 'Lak',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Vocative',
-          sentence: 'Hej, Ivan__!',
-          base: 'Ivan',
-          answer: 'e',
-          hint: 'Masculine names ending in -an often take -e in vocative (Ivan → Ivane).',
+          front: 'Difficult',
+          back: 'Težak',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Vocative',
-          sentence: 'Marij__ , gdje si?',
-          base: 'Marija',
-          answer: 'o',
-          hint: 'Feminine names ending in -a often take -o in vocative (Marija → Marijo).',
+          front: 'Hot',
+          back: 'Vruć',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Vocative',
-          sentence: 'Brat__ , pomoći ćeš mi?',
-          base: 'brat',
-          answer: 'e',
-          hint: 'Many masculine nouns take -e in vocative (brat → brate).',
+          front: 'Cold',
+          back: 'Hladan',
+          frontLang: 'English',
+          backLang: 'Croatian',
+        },
+
+        // Common Croatian verbs (infinitive)
+        {
+          front: 'To be',
+          back: 'Biti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Razmišljam o posl__ .',
-          base: 'posao',
-          answer: 'u',
-          hint: 'Masculine nouns like posao often take -u in locative (posao → poslu).',
+          front: 'To have',
+          back: 'Imati',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Živim u Zagreb__ .',
-          base: 'Zagreb',
-          answer: 'u',
-          hint: 'Locative after “u” for places often ends in -u.',
+          front: 'To go',
+          back: 'Ići',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Pričamo o film__ .',
-          base: 'film',
-          answer: 'u',
-          hint: 'Locative after “o” commonly adds -u to masculine nouns.',
+          front: 'To come',
+          back: 'Doći',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Govorimo o vremen__ .',
-          base: 'vrijeme',
-          answer: 'enu',
-          hint: 'Neuter nouns like vrijeme often become vremenu in locative.',
+          front: 'To see',
+          back: 'Vidjeti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Sjedimo u park__ .',
-          base: 'park',
-          answer: 'u',
-          hint: 'Locative after “u” for location typically ends in -u.',
+          front: 'To know',
+          back: 'Znati',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Idem put__ .',
-          base: 'put',
-          answer: 'em',
-          hint: 'Some masculine nouns use -em in instrumental (put → putem).',
+          front: 'To want',
+          back: 'Htjeti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Razgovaram s doktor__ .',
-          base: 'doktor',
-          answer: 'om',
-          hint: 'Masculine nouns commonly take -om in instrumental.',
+          front: 'To eat',
+          back: 'Jesti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Pišem per__ .',
-          base: 'pero',
-          answer: 'om',
-          hint: 'Masculine nouns ending in -o often take -om in instrumental.',
+          front: 'To drink',
+          back: 'Piti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Putujem autobus__ .',
-          base: 'autobus',
-          answer: 'om',
-          hint: 'Masculine nouns ending in a consonant often take -om in instrumental.',
+          front: 'To speak',
+          back: 'Govoriti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Razgovaram s majk__ .',
-          base: 'majke',
-          answer: 'ama',
-          hint: 'Instrumental plural feminine nouns in -a often end in -ama.',
+          front: 'To read',
+          back: 'Čitati',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Bojim se mrak__ .',
-          base: 'mrak',
-          answer: 'om',
-          hint: 'Masculine nouns commonly take -om in instrumental.',
+          front: 'To write',
+          back: 'Pisati',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Nominative',
-          sentence: '___ su moji roditelji.',
-          base: 'Oni',
-          answer: 'Oni',
-          hint: 'Nominative pronouns are used as the subject of the sentence.',
+          front: 'To work',
+          back: 'Raditi',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Genitive',
-          sentence: 'Čaša čaj__ je vruća.',
-          base: 'čaj',
-          answer: 'a',
-          hint: 'Masculine nouns often take -a in genitive singular.',
+          front: 'To live',
+          back: 'Živjeti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Accusative',
-          sentence: 'Slušamo glazb__ .',
-          base: 'glazbe',
-          answer: 'e',
-          hint: 'Accusative plural feminine nouns in -a often match nominative plural (-e).',
+          front: 'To sleep',
+          back: 'Spavati',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Dative',
-          sentence: 'Kupujem poklon ocu, a ne majc__ .',
-          base: 'majka',
-          answer: 'i',
-          hint: 'Feminine nouns ending in -a often take -i in dative (majka → majci).',
+          front: 'To learn',
+          back: 'Učiti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Locative',
-          sentence: 'Plivam u mor__ .',
-          base: 'more',
-          answer: 'u',
-          hint: 'Neuter nouns like more often take -u in locative (more → moru).',
+          front: 'To think',
+          back: 'Misliti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
         {
-          case: 'Instrumental',
-          sentence: 'Igram se sunč__ .',
-          base: 'sunce',
-          answer: 'em',
-          hint: 'Neuter nouns often take -em in instrumental (sunce → suncem).',
+          front: 'To love',
+          back: 'Voljeti',
+          frontLang: 'English',
+          backLang: 'Croatian',
+        },
+        {
+          front: 'To buy',
+          back: 'Kupiti',
+          frontLang: 'English',
+          backLang: 'Croatian',
+        },
+        {
+          front: 'To understand',
+          back: 'Razumjeti',
+          frontLang: 'English',
+          backLang: 'Croatian',
         },
       ]
 
-      let currentQuestion = null
-      let correct = 0
-      let wrong = 0
+      let index = 0
+      let flipped = false
 
-      const sentenceEl = document.getElementById('sentence')
-      const caseLabelEl = document.getElementById('caseLabel')
-      const feedbackEl = document.getElementById('feedback')
-      const hintEl = document.getElementById('hint')
-      const answerInput = document.getElementById('answerInput')
+      const cardEl = document.getElementById('card')
+      const frontLabel = document.getElementById('frontLabel')
+      const backLabel = document.getElementById('backLabel')
+      const frontText = document.getElementById('frontText')
+      const backText = document.getElementById('backText')
+      const frontNote = document.getElementById('frontNote')
+      const backNote = document.getElementById('backNote')
+      const progressEl = document.getElementById('progress')
+      const prevBtn = document.getElementById('prevBtn')
+      const nextBtn = document.getElementById('nextBtn')
+      const shuffleBtn = document.getElementById('shuffleBtn')
 
-      function newQuestion() {
-        currentQuestion =
-          questions[Math.floor(Math.random() * questions.length)]
-
-        sentenceEl.innerHTML = `${currentQuestion.sentence}<br><br><small><strong>Base noun:</strong> ${currentQuestion.base}</small>`
-        caseLabelEl.textContent = currentQuestion.case
-        feedbackEl.textContent = ''
-        feedbackEl.className = 'feedback'
-        hintEl.textContent = ''
-        answerInput.value = ''
-        answerInput.focus()
+      function renderCard() {
+        const card = flashcards[index]
+        frontLabel.textContent = card.frontLang || 'Front'
+        backLabel.textContent = card.backLang || 'Back'
+        frontText.textContent = card.front
+        backText.textContent = card.back
+        frontNote.textContent = card.note || ''
+        backNote.textContent = card.note || ''
+        progressEl.textContent = `${index + 1} / ${flashcards.length}`
+        prevBtn.disabled = index === 0
+        nextBtn.disabled = index === flashcards.length - 1
+        setFlipped(false)
       }
 
-      function checkAnswer() {
-        if (!currentQuestion) return
+      function setFlipped(value) {
+        flipped = value
+        cardEl.classList.toggle('flipped', flipped)
+      }
 
-        const userAnswer = answerInput.value.trim().toLowerCase()
-        const correctAnswer = currentQuestion.answer.toLowerCase()
+      function toggleFlip() {
+        setFlipped(!flipped)
+      }
 
-        if (userAnswer === correctAnswer) {
-          correct++
-          feedbackEl.textContent = 'Correct! ✔'
-          feedbackEl.classList.add('correct')
-          hintEl.textContent = ''
-        } else {
-          wrong++
-          feedbackEl.textContent = `Wrong. Correct ending: ${currentQuestion.answer}`
-          feedbackEl.classList.add('wrong')
-          hintEl.textContent = currentQuestion.hint
+      function goTo(newIndex) {
+        if (newIndex < 0 || newIndex >= flashcards.length) return
+        index = newIndex
+        renderCard()
+      }
+
+      function shuffleDeck() {
+        for (let i = flashcards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1))
+          ;[flashcards[i], flashcards[j]] = [flashcards[j], flashcards[i]]
         }
-
-        updateStats()
+        index = 0
+        renderCard()
       }
 
-      function updateStats() {
-        document.getElementById('correctCount').textContent = correct
-        document.getElementById('wrongCount').textContent = wrong
-
-        const total = correct + wrong
-        const accuracy = total === 0 ? 0 : Math.round((correct / total) * 100)
-
-        document.getElementById('accuracy').textContent = accuracy + '%'
-      }
-
-      answerInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') {
-          checkAnswer()
+      cardEl.addEventListener('click', toggleFlip)
+      cardEl.addEventListener('keydown', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault()
+          toggleFlip()
         }
       })
 
-      newQuestion()
+      document.addEventListener('keydown', (e) => {
+        if (e.target === cardEl) return
+        if (e.key === ' ') {
+          e.preventDefault()
+          toggleFlip()
+        } else if (e.key === 'ArrowLeft') {
+          goTo(index - 1)
+        } else if (e.key === 'ArrowRight') {
+          goTo(index + 1)
+        }
+      })
+
+      prevBtn.addEventListener('click', () => goTo(index - 1))
+      nextBtn.addEventListener('click', () => goTo(index + 1))
+      shuffleBtn.addEventListener('click', shuffleDeck)
+
+      renderCard()
     </script>
   </body>
 </html>
